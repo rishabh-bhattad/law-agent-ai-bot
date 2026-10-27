@@ -22,5 +22,9 @@ class TopicPrecedentReport(CamelModel):
     """Synthesized research report on a legal topic or doctrine."""
     topic: str
     doctrine_overview: str = Field(description="Comprehensive explanation of the overarching legal doctrine and its modern test.")
-    landmark_cases: list[PrecedentCase] = Field(description="Key foundational cases that define this legal doctrine.")
+    controlling_case: PrecedentCase = Field(description="The primary root landmark case establishing the governing rule.")
+    supporting_cases: list[PrecedentCase] = Field(
+        default_factory=list,
+        description="Key supporting, distinguishing, or modern application cases refining the doctrine."
+    )
     practical_takeaway: str = Field(description="Strategic summary for attorneys litigating under this doctrine.")
